@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shivani Calculator</title>
+<style>
+body {
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial;
+}
+
+.calculator {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px gray;
+}
+
+input {
+    width: 220px;
+    height: 40px;
+    font-size: 20px;
+    margin-bottom: 10px;
+    text-align: right;
+}
+
+button {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    margin: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input type="text" id="result" disabled>
+
+    <br>
+    <button onclick="clearScreen()">C</button>
+    <button onclick="deleteOne()">DEL</button>
+    <button onclick="addValue('/')">/</button>
+    <button onclick="addValue('*')">*</button>
+
+    <br>
+    <button onclick="addValue('7')">7</button>
+    <button onclick="addValue('8')">8</button>
+    <button onclick="addValue('9')">9</button>
+    <button onclick="addValue('-')">-</button>
+
+    <br>
+    <button onclick="addValue('4')">4</button>
+    <button onclick="addValue('5')">5</button>
+    <button onclick="addValue('6')">6</button>
+    <button onclick="addValue('+')">+</button>
+
+    <br>
+    <button onclick="addValue('1')">1</button>
+    <button onclick="addValue('2')">2</button>
+    <button onclick="addValue('3')">3</button>
+    <button onclick="calculate()">=</button>
+
+    <br>
+    <button onclick="addValue('0')" style="width:170px;">0</button>
+</div>
+
+<script>
+function addValue(value) {
+    document.getElementById("result").value += value;
+}
+
+function clearScreen() {
+    document.getElementById("result").value = "";
+}
+
+function deleteOne() {
+    let current = document.getElementById("result").value;
+    document.getElementById("result").value = current.slice(0, -1);
+}
+
+function calculate() {
+    let exp = document.getElementById("result").value;
+    let ans = eval(exp);
+    document.getElementById("result").value = ans;
+}
+</script>
+
+</body>
+</html>
